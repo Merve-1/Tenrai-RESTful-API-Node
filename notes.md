@@ -5,3 +5,5 @@ That why there is 3 API requests
 Why singleton will be implemented as each instacne has its own cache, requestCount, lastRequestAt
 after singleton we will guarantee that only one TenraiClient instace exits 
 and the same will be implemented with logger 
+
+![alt text](image-1.png)

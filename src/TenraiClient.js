@@ -6,11 +6,25 @@ const MIN_INTERVAL_MS = 400;
 var logger = new Logger();
 
 class TenraiClient{
+    //after singleton
+    static instance;
     constructor(){
+        //before singleton
+        // this.cache = new Map();
+        // this.requestCount = 0;
+        // this.lastRequestAt = 0;
+        // logger.log("TenraiClient created");
+        //after singleton
+        if(TenraiClient.instance){
+            return TenraiClient.instance;
+        }
         this.cache = new Map();
         this.requestCount = 0;
         this.lastRequestAt = 0;
+
+        TenraiClient.instance = this;
         logger.log("TenraiClient created");
+
     }
 async get(path) {
     if (this.cache.has(path)) {

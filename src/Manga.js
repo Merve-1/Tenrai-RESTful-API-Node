@@ -5,6 +5,7 @@ import TenraiClient from "./TenraiClient.js";
 var client = new TenraiClient();
 var logger = new Logger();
 
+
 class Manga {
     constructor(data){
         this.id = data.mal_id;

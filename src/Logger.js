@@ -1,6 +1,18 @@
 class Logger {
+    //after singleton
+    static instance;
+
+
     constructor(){
-        this.logs =[];
+        //before singleton
+        //this.logs =[];
+
+        if(Logger.instance){
+            return Logger.instance;
+        }
+        this.logs = [];
+        Logger.instance = this;
+        
     }
     get count(){
         return this.logs.length;
