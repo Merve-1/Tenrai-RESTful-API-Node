@@ -1,12 +1,12 @@
 # Implementation 
 
-Express server `npm install express`
-Routes & controllers 
-Services
-Response handling
-Error handling
-Swagger/ OpenAPI `npm install express swagger-jsdoc swagger-ui-express`
-Security, versioning, API management
+- Express server `npm install express`
+- Routes & controllers 
+- Services
+- Response handling
+- Error handling
+- Swagger/ OpenAPI `npm install express swagger-jsdoc swagger-ui-express`
+- Security, versioning, API management
 
 ### Why Implement the Singleton Pattern?
 
