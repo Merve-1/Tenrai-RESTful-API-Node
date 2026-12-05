@@ -1,27 +1,24 @@
-var logger = require("./Logger");
-var TenraiClient = require("./TenraiClient");
-var Anime = require("./Anime");
-var Manga = require("./Manga");
+import Logger from "./Logger.js";
+import TenraiClient from "./TenraiClient.js";
+import Anime from "./Anime.js";
+import Manga from "./Manga.js";
+
 
 var client = new TenraiClient();
+var logger = new Logger();
 
-async function main(){
-    logger.log("Starting app...");
-    var cowboyBebop = await Anime.fetchById(1);
-    var berserk = await Manga.fetchById(2);
+logger.log("Starting app...");
 
-    await client.get("/anime/1");
+var cowboyBebop = await Anime.fetchById(1);
+var berserk = await Manga.fetchById(2);
 
-    logger.log("Finished setup");
+await client.get("/anime/1");
 
-    console.log(`${logger.count} total logs`);
-    logger.logs.map((log) => console.log(`${log.message}`));
+logger.log("Finished setup");
 
-    console.log(`index.js client request count: ${client.requestCount}`);
+console.log(`${logger.count} total logs`);
+logger.logs.map((log) => console.log(`${log.message}`));
 
-}
+console.log(`index.js client request count: ${client.requestCount}`);
 
-main().catch((err) => {
-    console.error(err.message);
-    process.exit(1);
-});
+

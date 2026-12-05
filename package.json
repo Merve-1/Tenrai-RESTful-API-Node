@@ -2,6 +2,7 @@
     "name":"ternari-design-patterns",
     "version": "1.0.0",
     "description": "Learning design patterns by consuming the Tenrai (MyAnimeList mirror) API",
+    "type": "module",
     "main": "src/index.js",
    "scripts": {
     "start": "node src/index.js",
