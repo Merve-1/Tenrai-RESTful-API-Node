@@ -1,7 +1,7 @@
 import logger from "./Logger.js";
 import TenraiClient from "./TenraiClient.js";
-import Anime from "./Anime.js";
-import Manga from "./Manga.js";
+import Anime from "./models/Anime.js";
+import Manga from "./models/Manga.js";
 
 
 var client = new TenraiClient();

@@ -1,5 +1,5 @@
-import logger from "./Logger.js";
-import TenraiClient from "./TenraiClient.js";
+import logger from "../middleware/Logger.js";
+import TenraiClient from "../TenraiClient.js";
 
 var client = new TenraiClient();
 

@@ -1,4 +1,4 @@
-import logger from "./Logger.js";
+import logger from "./middleware/Logger.js";
 
 const BASE_URL = "https://api.tenrai.org/v1"
 const MIN_INTERVAL_MS = 400;
@@ -42,8 +42,11 @@ async get(path) {
     this.requestCount++;
 
     logger.log(`GET ${BASE_URL}${path}`);
+    const res = await fetch(`${BASE_URL}${path}`, {
+        signal: AbortSignal.timeout(10000)
+    });
 
-    const res = await fetch(`${BASE_URL}${path}`);
+    //const res = await fetch(`${BASE_URL}${path}`);
 
     if (!res.ok) {
         throw new Error(`Tenrai API error ${res.status} for ${path}`);
