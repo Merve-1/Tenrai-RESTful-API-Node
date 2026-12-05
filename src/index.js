@@ -1,27 +1,31 @@
-var logger = require("./Logger");
-var TenraiClient = require("./TenraiClient");
-var Anime = require("./Anime");
-var Manga = require("./Manga");
+import logger from "./Logger.js";
+import TenraiClient from "./TenraiClient.js";
+import Anime from "./models/Anime.js";
+import Manga from "./models/Manga.js";
+
 
 var client = new TenraiClient();
 
-async function main(){
-    logger.log("Starting app...");
-    var cowboyBebop = await Anime.fetchById(1);
-    var berserk = await Manga.fetchById(2);
+logger.log("Starting app...");
 
-    await client.get("/anime/1");
+var cowboyBebop = await Anime.fetchById(1);
+var berserk = await Manga.fetchById(2);
 
-    logger.log("Finished setup");
+await client.get("/anime/1");
 
-    console.log(`${logger.count} total logs`);
-    logger.logs.map((log) => console.log(`${log.message}`));
+logger.log("Finished setup");
 
-    console.log(`index.js client request count: ${client.requestCount}`);
+console.log(`${logger.count} total logs`);
+logger.logs.map((log) => console.log(`${log.message}`));
 
-}
+console.log(`index.js client request count: ${client.requestCount}`);
 
-main().catch((err) => {
-    console.error(err.message);
-    process.exit(1);
-});
+
+// const logger1 = new Logger();
+// const logger2 = new Logger();
+// const logger3 = new Logger();
+
+// console.log(logger1 === logger2); 
+// console.log(logger2 === logger3);
+
+>>>>>>> design-patterns
