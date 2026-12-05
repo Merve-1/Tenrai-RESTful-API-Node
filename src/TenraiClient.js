@@ -1,9 +1,8 @@
-import Logger from "./Logger.js";
+import logger from "./Logger.js";
 
 const BASE_URL = "https://api.tenrai.org/v1"
 const MIN_INTERVAL_MS = 400;
 
-var logger = new Logger();
 
 class TenraiClient{
     //after singleton

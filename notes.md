@@ -1,9 +1,10 @@
-As the TenraiClient instance is created 3 times (Anime, Manga, index)
-That why there is 3 API requests
-![alt text](image.png)
+### Why Implement the Singleton Pattern?
 
-Why singleton will be implemented as each instacne has its own cache, requestCount, lastRequestAt
-after singleton we will guarantee that only one TenraiClient instace exits 
-and the same will be implemented with logger 
+Currently, `TenraiClient` is instantiated three times: in `Anime`, `Manga`, and `index.js`. Each instance maintains its own `cache`, `requestCount`, and `lastRequestAt`.
+![alt text](explaination/image.png)
 
-![alt text](image-1.png)
+
+The Singleton pattern will ensure that only one `TenraiClient` instance exists, allowing all modules to share the same state and cache.
+
+The same pattern will be applied to `Logger` so that all modules share a single logger instance.
+![alt text](explaination/image-1.png)

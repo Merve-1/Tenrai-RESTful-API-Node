@@ -1,9 +1,8 @@
-import Logger from "./Logger.js";
+import logger from "./Logger.js";
 import TenraiClient from "./TenraiClient.js";
 
 
 var client = new TenraiClient();
-var logger = new Logger();
 
 
 class Manga {

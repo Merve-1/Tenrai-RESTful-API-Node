@@ -1,11 +1,10 @@
-import Logger from "./Logger.js";
+import logger from "./Logger.js";
 import TenraiClient from "./TenraiClient.js";
 import Anime from "./Anime.js";
 import Manga from "./Manga.js";
 
 
 var client = new TenraiClient();
-var logger = new Logger();
 
 logger.log("Starting app...");
 
@@ -22,10 +21,10 @@ logger.logs.map((log) => console.log(`${log.message}`));
 console.log(`index.js client request count: ${client.requestCount}`);
 
 
-const logger1 = new Logger();
-const logger2 = new Logger();
-const logger3 = new Logger();
+// const logger1 = new Logger();
+// const logger2 = new Logger();
+// const logger3 = new Logger();
 
-console.log(logger1 === logger2); 
-console.log(logger2 === logger3);
+// console.log(logger1 === logger2); 
+// console.log(logger2 === logger3);
 
